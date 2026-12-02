@@ -1,5 +1,7 @@
 # Clawifi plugin for Claude
 
+[![HOL Guard verified](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Drearclabs%252Fclawifi%26metric%3Drelease)](https://hol.org/registry/plugins/rearclabs%2Fclawifi)
+
 Connects Claude to [Clawifi](https://clawifi.dev/?utm_source=github&utm_medium=readme&utm_campaign=clawifi-claude-plugin), web access for AI agents. Claude can search the web, read pages and PDFs, extract data, and map and crawl sites through Clawifi's hosted MCP server.
 
 ## Requirements
