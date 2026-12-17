@@ -8,7 +8,7 @@ Connects Claude to [Clawifi](https://clawifi.dev/?utm_source=github&utm_medium=r
 
 - A Clawifi account. Sign in from Claude after installing, or create a free account there (1,000 credits a month, no card). You can also sign up at https://clawifi.dev/signup.
 - Nothing to install. The plugin connects to the hosted MCP server at `https://api.clawifi.dev/mcp`.
-- Before you sign in, `search_free`, `fetch_url`, `scrape_url` and `map_site` work as a short trial (12 calls a minute, 50 a day).
+- Before you sign in, all five tools work as a short trial (12 calls a minute, 50 a day, with lower limits; a crawl counts as 4 calls).
 
 ## What it adds
 
@@ -17,19 +17,15 @@ Connects Claude to [Clawifi](https://clawifi.dev/?utm_source=github&utm_medium=r
 
 ## Tools
 
-| Tool | What it does |
-| --- | --- |
-| `search_free` | Search the web across several engines as one |
-| `fetch_url` | Read one page or PDF; pass a question to get only the passages that answer it |
-| `scrape_url` | Read a page into chosen formats |
-| `extract_url` | Extract structured fields from a page |
-| `map_site` | List a site's discoverable URLs from a seed URL |
-| `start_crawl` / `get_crawl` | Start an asynchronous crawl and poll its results |
-| `read_artifact` | Read a stored result |
-| `create_job` / `get_job` | Run a billable operation asynchronously and poll its results |
-| `estimate` | Price a call before it runs |
-| `account` / `credits` | Show the account, plan and remaining credits |
-| `list_history` / `list_monitors` | List past requests and configured monitors |
+| Tool | What it does | Credits |
+| --- | --- | --- |
+| `search` | Find pages on the web, scholarly papers or software packages; `read_pages` also reads the top results | 1, plus 1 for each page read |
+| `read` | Read up to 10 pages, PDFs, repositories or papers; pass a question with one address to get only the passages that answer it | 1 a page, 3 in a browser, 2 for each started 50 PDF pages |
+| `map` | List the addresses a site has | 1 for each started 10 addresses |
+| `crawl` | Follow a site's links and return an excerpt of each page | 1 a page, 3 in a browser |
+| `extract` | Get named values from one page | 1, or 3 in a browser |
+
+Clawifi picks the endpoint for each call and says in the answer which one it used. Pass `dry_run=true` to see the price without running the call. The tool names of earlier versions (`search_free`, `fetch_url` and others) are no longer listed and still answer.
 
 ## Setup
 
@@ -44,13 +40,13 @@ Then sign in:
 1. Run `/mcp` and choose `clawifi`.
 2. Sign in with your Clawifi account, or create a free one on the page that opens (1,000 credits a month).
 
-Every tool is available once you are signed in.
+Once you are signed in, the trial limits are gone and calls use your credits.
 
 ## Data and privacy
 
 - **What it runs:** nothing on your machine. The plugin declares one remote MCP server, and Claude connects to it at `https://api.clawifi.dev/mcp` over HTTPS. It has no hooks and no local code.
-- **What it sends:** when Claude calls a Clawifi tool, it sends that tool's arguments (search queries, URLs, crawl and extraction settings, job and crawl IDs) to the Clawifi MCP server. After you sign in, requests are tied to your Clawifi account. Clawifi then fetches the requested public web pages on its own infrastructure. The plugin sends no other files or data from your machine.
-- **What is stored:** Clawifi keeps request history and credit usage for your account, which you can view with `list_history` and `credits`.
+- **What it sends:** when Claude calls a Clawifi tool, it sends that tool's arguments (search queries, questions, URLs, crawl and extraction settings) to the Clawifi MCP server. After you sign in, requests are tied to your Clawifi account. Clawifi then fetches the requested public web pages on its own infrastructure. The plugin sends no other files or data from your machine.
+- **What is stored:** Clawifi keeps request history and credit usage for your account, which you can view in the console at https://clawifi.dev/console.
 - Privacy policy: https://clawifi.dev/privacy
 - Terms: https://clawifi.dev/terms
 

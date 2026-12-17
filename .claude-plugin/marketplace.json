@@ -9,7 +9,7 @@
     {
       "name": "clawifi",
       "source": "./",
-      "description": "Web search, fetch, scrape, crawl, map and extract for Claude through the hosted Clawifi API."
+      "description": "Search the web, read pages and PDFs, map and crawl sites, and extract named fields, through the hosted Clawifi API."
     }
   ]
 }
